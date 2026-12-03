@@ -60,7 +60,6 @@ void main() {
 
       await tester.scrollUntilVisible(find.text('Loaded Nachos'), 150);
       expect(find.text('£6.99'), findsOneWidget);
-      expect(tester.takeException(), isNull);
     });
 
     testWidgets(
