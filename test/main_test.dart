@@ -1,13 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sandwich_shop/main.dart';
 import 'package:sandwich_shop/screens/menu_screen.dart';
 import 'package:sandwich_shop/screens/order_screen.dart';
-import 'package:flutter/services.dart';
 
 void main() {
   setUp(() {
     rootBundle.clear();
+  });
+  group('App tests', () {
+    test('Android is supported', () {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      expect(isSupportedPlatform(), isTrue);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    test('Other platforms are not supported', () {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      expect(isSupportedPlatform(), isFalse);
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      expect(isSupportedPlatform(), isFalse);
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      expect(isSupportedPlatform(), isFalse);
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      expect(isSupportedPlatform(), isFalse);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('The unsupported platform screen explains what to do', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(const UnsupportedPlatformApp());
+      expect(find.textContaining('Android emulator'), findsOneWidget);
+    });
   });
   group('App smoke tests', () {
     testWidgets('App displays MenuScreen as home', (WidgetTester tester) async {
