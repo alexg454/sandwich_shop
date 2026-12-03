@@ -3,6 +3,7 @@ import 'package:sandwich_shop/constants.dart';
 import 'package:sandwich_shop/database/sandwich_db.dart';
 import 'package:sandwich_shop/models/order_record.dart';
 import 'package:sandwich_shop/widgets/basket_button.dart';
+import 'package:sandwich_shop/widgets/orders_button.dart';
 
 class OrdersScreen extends StatefulWidget {
   const OrdersScreen({super.key});
@@ -104,7 +105,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(appTitle, style: shopHeaderStyle),
-        actions: const [BasketButton()],
+        actions: const [OrdersButton(), BasketButton()],
       ),
       body: body,
     );
