@@ -5,6 +5,8 @@ import 'package:sandwich_shop/repositories/cart_repository.dart';
 import 'package:sandwich_shop/widgets/basket_button.dart';
 import 'package:sandwich_shop/widgets/primary_button.dart';
 import 'package:sandwich_shop/widgets/orders_button.dart';
+import 'package:sandwich_shop/database/sandwich_db.dart';
+import 'package:sandwich_shop/models/order_record.dart';
 
 class BasketScreen extends StatefulWidget {
   const BasketScreen({super.key});
@@ -147,6 +149,14 @@ class _BasketScreenState extends State<BasketScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: children,
     );
+  }
+  
+  String _buildSummary(List<CartItem> items) {
+    final List<String> parts = [];
+    for (final CartItem item in items) {
+      parts.add('${item.quantity} x ${item.sandwich.name}');
+    }
+    return parts.join(', ');
   }
   
   @override
