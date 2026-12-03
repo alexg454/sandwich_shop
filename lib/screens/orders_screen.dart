@@ -58,7 +58,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Order:#${order.orderNumber}',
+                  'Order #${order.orderNumber}',
                   style: const TextStyle(fontWeight: FontWeight.bold)
                 ),
                 Text('£${order.total.toStringAsFixed(2)}'),
