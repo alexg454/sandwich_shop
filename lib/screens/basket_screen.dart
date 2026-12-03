@@ -126,10 +126,7 @@ class _BasketScreenState extends State<BasketScreen> {
         child: PrimaryButton(
           label: 'Checkout',
           onPressed: () {
-            setState(() {
-              cart.clear();
-              _confirmationMessage = 'Thanks, your order is on its way';
-            });
+            _checkout(cart, items);
           },
         ),
       ),
@@ -188,7 +185,7 @@ class _BasketScreenState extends State<BasketScreen> {
         return;
       }
       setState(() {
-        _confirmationMessage = 'Order $orderNumber saved';
+        _confirmationMessage = 'Order #$orderNumber saved';
       });
       Navigator.pushNamed(context, '/orders');
     } catch (error) {
