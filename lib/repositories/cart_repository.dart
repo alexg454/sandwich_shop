@@ -54,6 +54,4 @@ class CartRepository {
   void clear() {
     _items.clear();
   }
-
-  
 }

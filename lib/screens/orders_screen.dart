@@ -27,7 +27,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   Future<void> _loadOrders() async {
     try {
-      final List<OrderRecord> orders = await SandwichDatabase.instance.getAllOrders();
+      final List<OrderRecord> orders = await SandwichDatabase.instance
+          .getAllOrders();
       if (!mounted) {
         return;
       }
@@ -59,7 +60,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
               children: [
                 Text(
                   'Order #${order.orderNumber}',
-                  style: const TextStyle(fontWeight: FontWeight.bold)
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 Text('£${order.total.toStringAsFixed(2)}'),
               ],

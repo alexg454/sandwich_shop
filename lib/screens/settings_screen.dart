@@ -108,7 +108,7 @@ class _SettingScreenState extends State<SettingsScreen> {
       _receiveNewsletter = newsletter;
     });
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -123,10 +123,7 @@ class _SettingScreenState extends State<SettingsScreen> {
           children: [
             const Text(
               'Customer Profile',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             TextField(
@@ -160,16 +157,14 @@ class _SettingScreenState extends State<SettingsScreen> {
             const SizedBox(height: 16),
             Row(
               children: [
-                const Expanded(
-                  child: Text('Receive newsletter and offers'),
-                ),
+                const Expanded(child: Text('Receive newsletter and offers')),
                 Switch(
-                  value: _receiveNewsletter, 
+                  value: _receiveNewsletter,
                   onChanged: (bool value) {
                     setState(() {
                       _receiveNewsletter = value;
                     });
-                  }
+                  },
                 ),
               ],
             ),
@@ -190,7 +185,7 @@ class _SettingScreenState extends State<SettingsScreen> {
             ],
           ],
         ),
-      )
+      ),
     );
   }
 }

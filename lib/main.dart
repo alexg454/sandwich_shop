@@ -54,26 +54,26 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: appTitle, 
+      title: appTitle,
       initialRoute: '/',
       routes: <String, WidgetBuilder>{
-        '/' : (BuildContext content) {
+        '/': (BuildContext content) {
           return const MenuScreen();
         },
-        '/basket' : (BuildContext context) {
+        '/basket': (BuildContext context) {
           return const BasketScreen();
         },
-        '/settings' : (BuildContext context) {
+        '/settings': (BuildContext context) {
           return const SettingsScreen();
         },
-        '/orders' : (BuildContext context) {
+        '/orders': (BuildContext context) {
           return const OrdersScreen();
         },
       },
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: shopBrand, 
+          seedColor: shopBrand,
           primary: shopBrand,
         ),
         scaffoldBackgroundColor: shopBackground,

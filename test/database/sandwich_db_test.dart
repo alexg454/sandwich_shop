@@ -11,7 +11,7 @@ void main() {
       options: OpenDatabaseOptions(
         version: 1,
         onCreate: SandwichDatabase.instance.createTables,
-      )
+      ),
     );
     SandwichDatabase.instance.setDatabase(database);
   });
@@ -31,12 +31,12 @@ void main() {
 
   test('insertOrder stores an order and returns its id', () async {
     final int id = await SandwichDatabase.instance.insertOrder(
-      buildRecord(1001, '1 x Footlong Sub', 7.50)
+      buildRecord(1001, '1 x Footlong Sub', 7.50),
     );
     expect(id, greaterThan(0));
 
-    final List<OrderRecord> orders =
-      await SandwichDatabase.instance.getAllOrders();
+    final List<OrderRecord> orders = await SandwichDatabase.instance
+        .getAllOrders();
     expect(orders.length, 1);
     expect(orders[0].id, id);
     expect(orders[0].summary, '1 x Footlong Sub');
@@ -47,26 +47,26 @@ void main() {
     expect(await SandwichDatabase.instance.getNextOrderNumber(), 1001);
 
     await SandwichDatabase.instance.insertOrder(
-      buildRecord(1005, 'Order', 5.0)
+      buildRecord(1005, 'Order', 5.0),
     );
     expect(await SandwichDatabase.instance.getNextOrderNumber(), 1006);
   });
 
   test('getAllOrders returns newest order number first', () async {
     await SandwichDatabase.instance.insertOrder(
-      buildRecord(1001, 'First', 5.0)
+      buildRecord(1001, 'First', 5.0),
     );
 
     await SandwichDatabase.instance.insertOrder(
-      buildRecord(1003, 'Third', 9.0)
+      buildRecord(1003, 'Third', 9.0),
     );
 
     await SandwichDatabase.instance.insertOrder(
-      buildRecord(1002, 'Second', 7.0)
+      buildRecord(1002, 'Second', 7.0),
     );
 
-    final List<OrderRecord> orders = 
-      await SandwichDatabase.instance.getAllOrders();
+    final List<OrderRecord> orders = await SandwichDatabase.instance
+        .getAllOrders();
     expect(orders[0].orderNumber, 1003);
     expect(orders[1].orderNumber, 1002);
     expect(orders[2].orderNumber, 1001);

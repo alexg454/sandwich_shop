@@ -8,7 +8,7 @@ class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
     required this.label,
-    required this.onPressed
+    required this.onPressed,
   });
 
   @override
@@ -16,7 +16,7 @@ class PrimaryButton extends StatelessWidget {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         backgroundColor: shopBrand,
-        foregroundColor: shopWhite
+        foregroundColor: shopWhite,
       ),
       onPressed: onPressed,
       child: Text(label),

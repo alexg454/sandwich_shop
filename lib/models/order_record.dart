@@ -10,7 +10,7 @@ class OrderRecord {
     required this.orderNumber,
     required this.summary,
     required this.total,
-    required this.date
+    required this.date,
   });
 
   Map<String, Object?> toMap() {
@@ -18,7 +18,7 @@ class OrderRecord {
       'order_number': orderNumber,
       'summary': summary,
       'total': total,
-      'date': date
+      'date': date,
     };
 
     if (id != null) {
@@ -39,7 +39,7 @@ class OrderRecord {
       orderNumber: orderNumber,
       summary: summary,
       total: total,
-      date: date
+      date: date,
     );
   }
 }

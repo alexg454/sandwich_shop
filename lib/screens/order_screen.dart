@@ -43,8 +43,8 @@ class _OrderScreenState extends State<OrderScreen> {
       );
       CartRepository.instance.addItem(item);
       setState(() {
-        _confirmationMessage = 
-          'Added $_quantity ${widget.sandwich.name} to basket';
+        _confirmationMessage =
+            'Added $_quantity ${widget.sandwich.name} to basket';
       });
     } else {
       setState(() {
@@ -68,7 +68,10 @@ class _OrderScreenState extends State<OrderScreen> {
             children: [
               Text(
                 'Order ${widget.sandwich.name}',
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 16),
               OrderItemDisplay(_quantity, widget.sandwich.name),
@@ -77,12 +80,12 @@ class _OrderScreenState extends State<OrderScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   ElevatedButton(
-                    onPressed: _decreaseQuantity, 
+                    onPressed: _decreaseQuantity,
                     child: const Text('Remove'),
                   ),
                   const SizedBox(width: 12),
                   ElevatedButton(
-                    onPressed: _increaseQuantity, 
+                    onPressed: _increaseQuantity,
                     child: const Text('Add'),
                   ),
                 ],
@@ -90,7 +93,7 @@ class _OrderScreenState extends State<OrderScreen> {
               SizedBox(
                 width: double.infinity,
                 child: PrimaryButton(
-                  label: 'Add to Basket', 
+                  label: 'Add to Basket',
                   onPressed: _addToBasket,
                 ),
               ),
@@ -98,7 +101,7 @@ class _OrderScreenState extends State<OrderScreen> {
               Text(
                 _confirmationMessage,
                 style: const TextStyle(fontWeight: FontWeight.bold),
-              )
+              ),
             ],
           ),
         ),

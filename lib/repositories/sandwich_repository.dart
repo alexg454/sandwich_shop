@@ -1,5 +1,7 @@
 import 'package:sandwich_shop/models/sandwich.dart';
+
 import 'dart:convert';
+
 import 'package:flutter/services.dart';
 
 class SandwichRepository {
@@ -10,7 +12,7 @@ class SandwichRepository {
     if (cachedSandwiches != null) {
       return cachedSandwiches;
     }
-    
+
     return const [
       Sandwich(
         id: 'footlong',
@@ -39,7 +41,7 @@ class SandwichRepository {
   }
 
   Future<List<Sandwich>> loadSandwichesFromAsset({
-    String assetPath = 'assets/data/sandwiches.json'
+    String assetPath = 'assets/data/sandwiches.json',
   }) async {
     final String jsonString = await rootBundle.loadString(assetPath);
     final dynamic decodedData = jsonDecode(jsonString);

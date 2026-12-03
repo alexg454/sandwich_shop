@@ -36,34 +36,38 @@ void main() {
     await SandwichDatabase.instance.close();
   });
 
-  testWidgets('BasketScreen displays empty message when basket has no items', (WidgetTester tester) async {
+  testWidgets('BasketScreen displays empty message when basket has no items', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const MaterialApp(home: BasketScreen()));
 
     expect(find.text('Your basket is empty'), findsOneWidget);
     expect(find.text('Checkout'), findsNothing);
   });
 
-  testWidgets('BasketScreen renders items and removes item when delete pressed', (WidgetTester tester) async {
-    const CartItem item = CartItem(
-      sandwich: testSandwich,
-      quantity: 2,
-    );
-    CartRepository.instance.addItem(item);
+  testWidgets(
+    'BasketScreen renders items and removes item when delete pressed',
+    (WidgetTester tester) async {
+      const CartItem item = CartItem(sandwich: testSandwich, quantity: 2);
+      CartRepository.instance.addItem(item);
 
-    await tester.pumpWidget(const MaterialApp(home: BasketScreen()));
+      await tester.pumpWidget(const MaterialApp(home: BasketScreen()));
 
-    expect(find.text('Your basket'), findsOneWidget);
-    expect(find.text('2 x Footlong Sub'), findsOneWidget);
-    expect(find.text('£20.00'), findsWidgets);
-    expect(find.text('Checkout'), findsOneWidget);
+      expect(find.text('Your basket'), findsOneWidget);
+      expect(find.text('2 x Footlong Sub'), findsOneWidget);
+      expect(find.text('£20.00'), findsWidgets);
+      expect(find.text('Checkout'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.delete_outline));
-    await tester.pump();
+      await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pump();
 
-    expect(find.text('Your basket is empty'), findsOneWidget);
-  });
+      expect(find.text('Your basket is empty'), findsOneWidget);
+    },
+  );
 
-  testWidgets('Checkout saves the order, clears the basket and opens orders', (WidgetTester tester) async {
+  testWidgets('Checkout saves the order, clears the basket and opens orders', (
+    WidgetTester tester,
+  ) async {
     CartRepository.instance.addItem(
       const CartItem(sandwich: testSandwich, quantity: 2),
     );

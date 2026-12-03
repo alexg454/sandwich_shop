@@ -8,7 +8,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 void main() {
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
-      InMemorySharedPreferencesAsync.empty();
+        InMemorySharedPreferencesAsync.empty();
   });
   testWidgets('SettingsScreen displays form fields and switches', (
     WidgetTester tester,
@@ -29,8 +29,10 @@ void main() {
     await tester.pumpAndSettle();
 
     final Finder nameField = find.widgetWithText(TextField, 'Full name');
-    final Finder addressField =
-        find.widgetWithText(TextField, 'Delivery address');
+    final Finder addressField = find.widgetWithText(
+      TextField,
+      'Delivery address',
+    );
     final Finder emailField = find.widgetWithText(TextField, 'Email address');
 
     await tester.enterText(nameField, 'Gerald Vernon-Jackson');
@@ -78,14 +80,16 @@ void main() {
     expect(reopenedSwitch.value, isTrue);
   });
 
-  testWidgets('SettingsScreen pre-fills saved settings on open', (WidgetTester tester) async {
-    SharedPreferencesAsyncPlatform.instance = 
-      InMemorySharedPreferencesAsync.withData(<String, Object>{
-        prefName: 'Abdul Kadir',
-        prefAddress: 'Portsmouth Guildhall, PO1 2AJ',
-        prefEmail: 'abdul.kair@portsmouthcc.gov.uk',
-        prefNewsletter: true
-      });
+  testWidgets('SettingsScreen pre-fills saved settings on open', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.withData(<String, Object>{
+          prefName: 'Abdul Kadir',
+          prefAddress: 'Portsmouth Guildhall, PO1 2AJ',
+          prefEmail: 'abdul.kair@portsmouthcc.gov.uk',
+          prefNewsletter: true,
+        });
 
     await tester.pumpWidget(const MaterialApp(home: SettingsScreen()));
     await tester.pumpAndSettle();

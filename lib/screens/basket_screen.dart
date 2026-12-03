@@ -137,7 +137,7 @@ class _BasketScreenState extends State<BasketScreen> {
       children.add(
         Text(
           _confirmationMessage,
-          style: const TextStyle(fontWeight: FontWeight.bold)
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
       );
     }
@@ -147,7 +147,7 @@ class _BasketScreenState extends State<BasketScreen> {
       children: children,
     );
   }
-  
+
   String _buildSummary(List<CartItem> items) {
     final List<String> parts = [];
     for (final CartItem item in items) {
@@ -176,7 +176,7 @@ class _BasketScreenState extends State<BasketScreen> {
         orderNumber: orderNumber,
         summary: summary,
         total: total,
-        date: date
+        date: date,
       );
 
       await database.insertOrder(record);
@@ -197,7 +197,7 @@ class _BasketScreenState extends State<BasketScreen> {
       });
     }
   }
-  
+
   @override
   Widget build(BuildContext context) {
     final CartRepository cart = CartRepository.instance;
@@ -228,10 +228,7 @@ class _BasketScreenState extends State<BasketScreen> {
         title: const Text(appTitle, style: shopHeaderStyle),
         actions: const [OrdersButton(), BasketButton()],
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
-        child: content,
-      ),
+      body: SingleChildScrollView(padding: EdgeInsets.all(16), child: content),
     );
   }
 }

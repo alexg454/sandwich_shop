@@ -18,7 +18,9 @@ void main() {
     CartRepository.instance.clear();
   });
 
-  testWidgets('OrderScreen shows quantity buttons and Add to Basket button', (WidgetTester tester) async {
+  testWidgets('OrderScreen shows quantity buttons and Add to Basket button', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       const MaterialApp(home: OrderScreen(sandwich: testSandwich)),
     );
@@ -30,7 +32,9 @@ void main() {
     expect(find.text('Add to Basket'), findsOneWidget);
   });
 
-  testWidgets('Adding to basket without selecting quantity shows warning', (WidgetTester tester) async {
+  testWidgets('Adding to basket without selecting quantity shows warning', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       const MaterialApp(home: OrderScreen(sandwich: testSandwich)),
     );
@@ -42,7 +46,9 @@ void main() {
     expect(CartRepository.instance.getItems(), isEmpty);
   });
 
-  testWidgets('Adding to basket records quantity and sandwich', (WidgetTester tester) async {
+  testWidgets('Adding to basket records quantity and sandwich', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       const MaterialApp(home: OrderScreen(sandwich: testSandwich)),
     );
@@ -98,9 +104,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      const MaterialApp(
-        home: OrderScreen(sandwich: sandwich, maxQuantity: 3),
-      ),
+      const MaterialApp(home: OrderScreen(sandwich: sandwich, maxQuantity: 3)),
     );
     await tester.pumpAndSettle();
 
@@ -112,7 +116,7 @@ void main() {
     expect(find.text('3 Test Sub sandwich(es): 🥪🥪🥪'), findsOneWidget);
   });
 
-    group('OrderItemDisplay widget tests', () {
+  group('OrderItemDisplay widget tests', () {
     testWidgets('Displays zero sandwiches with no emoji', (
       WidgetTester tester,
     ) async {

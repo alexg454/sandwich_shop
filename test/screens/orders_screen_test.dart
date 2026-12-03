@@ -13,7 +13,7 @@ void main() {
       options: OpenDatabaseOptions(
         version: 1,
         onCreate: SandwichDatabase.instance.createTables,
-      )
+      ),
     );
     SandwichDatabase.instance.setDatabase(database);
   });
@@ -49,12 +49,12 @@ void main() {
 
       await tester.pump();
 
-    expect(find.text('Order #1002'), findsOneWidget);
-    expect(find.text('Order #1001'), findsOneWidget);
-    expect(find.text('2 x Footlong Sub'), findsOneWidget);
-    final double newestY = tester.getTopLeft(find.text('Order #1002')).dy;
-    final double oldestY = tester.getTopLeft(find.text('Order #1001')).dy;
-    expect(newestY, lessThan(oldestY));
+      expect(find.text('Order #1002'), findsOneWidget);
+      expect(find.text('Order #1001'), findsOneWidget);
+      expect(find.text('2 x Footlong Sub'), findsOneWidget);
+      final double newestY = tester.getTopLeft(find.text('Order #1002')).dy;
+      final double oldestY = tester.getTopLeft(find.text('Order #1001')).dy;
+      expect(newestY, lessThan(oldestY));
     });
   });
 

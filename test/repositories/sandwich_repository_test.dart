@@ -47,7 +47,8 @@ void main() {
 
     test('loadSandwichesFromAsset reads the bundled JSON menu', () async {
       final SandwichRepository repository = SandwichRepository();
-      final List<Sandwich> sandwiches = await repository.loadSandwichesFromAsset();
+      final List<Sandwich> sandwiches = await repository
+          .loadSandwichesFromAsset();
 
       expect(sandwiches.length, 3);
       expect(sandwiches[0].id, 'footlong');

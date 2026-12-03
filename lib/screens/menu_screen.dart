@@ -25,9 +25,10 @@ class _MenuScreenState extends State<MenuScreen> {
   }
 
   Future<void> _loadSandwiches() async {
-    try{
+    try {
       final SandwichRepository repository = SandwichRepository();
-      final List<Sandwich> sandwiches = await repository.loadSandwichesFromAsset();
+      final List<Sandwich> sandwiches = await repository
+          .loadSandwichesFromAsset();
       if (!mounted) {
         return;
       }
@@ -45,7 +46,7 @@ class _MenuScreenState extends State<MenuScreen> {
       });
     }
   }
-  
+
   @override
   Widget build(BuildContext context) {
     final Widget body;
@@ -63,10 +64,11 @@ class _MenuScreenState extends State<MenuScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text(appTitle, style: shopHeaderStyle),
-      actions: const [SettingsButton(), BasketButton()],
+      appBar: AppBar(
+        title: const Text(appTitle, style: shopHeaderStyle),
+        actions: const [SettingsButton(), BasketButton()],
       ),
-      body: body
+      body: body,
     );
   }
 }
