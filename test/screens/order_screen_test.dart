@@ -64,4 +64,78 @@ void main() {
     expect(added.sandwich.name, 'Test Sub');
     expect(find.text('Added 2 Test Sub to basket'), findsOneWidget);
   });
+
+  testWidgets('OrderScreen quantity does not drop below zero', (
+    WidgetTester tester,
+  ) async {
+    const Sandwich sandwich = Sandwich(
+      id: 'test',
+      name: 'Test Sub',
+      description: 'Test description',
+      price: 5.0,
+      imagePath: 'assets/images/footlong.jpeg',
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(home: OrderScreen(sandwich: sandwich)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Remove'));
+    await tester.pump();
+    expect(find.text('0 Test Sub sandwich(es): '), findsOneWidget);
+  });
+
+  testWidgets('OrderScreen quantity does not exceed maxQuantity', (
+    WidgetTester tester,
+  ) async {
+    const Sandwich sandwich = Sandwich(
+      id: 'test',
+      name: 'Test Sub',
+      description: 'Test description',
+      price: 5.0,
+      imagePath: 'assets/images/footlong.jpeg',
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: OrderScreen(sandwich: sandwich, maxQuantity: 3),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (int i = 0; i < 5; i++) {
+      await tester.tap(find.text('Add'));
+      await tester.pump();
+    }
+
+    expect(find.text('3 Test Sub sandwich(es): 🥪🥪🥪'), findsOneWidget);
+  });
+
+    group('OrderItemDisplay widget tests', () {
+    testWidgets('Displays zero sandwiches with no emoji', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: OrderItemDisplay(0, 'Footlong Sub')),
+        ),
+      );
+
+      expect(find.text('0 Footlong Sub sandwich(es): '), findsOneWidget);
+    });
+
+    testWidgets('Displays three sandwiches with three emojis', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: OrderItemDisplay(3, 'Footlong Sub')),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('3 Footlong Sub sandwich(es): 🥪🥪🥪'), findsOneWidget);
+    });
+  });
 }
