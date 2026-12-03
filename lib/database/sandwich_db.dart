@@ -9,7 +9,7 @@ class SandwichDatabase {
 
   static Database? _database;
 
-  void _setDatabase(Database? db) {
+  void setDatabase(Database? db) {
     _database = db;
   }
 
